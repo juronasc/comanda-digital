@@ -1,0 +1,45 @@
+name: CI
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-e-testes:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: comanda_digital
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      SPRING_DATASOURCE_URL: jdbc:mysql://127.0.0.1:3306/comanda_digital?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      JWT_SECRET: segredo-apenas-para-os-testes-do-github-actions-123456
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair src.zip (quando enviado pelo site do GitHub)
+        run: |
+          if [ -f src.zip ]; then
+            unzip -o -q src.zip -x '.github/*'
+            git rm -q src.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -q -m "Atualiza o código a partir de src.zip" || true
+            git push
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Compilar, subir e testar
+        run: bash scripts/ci.sh
