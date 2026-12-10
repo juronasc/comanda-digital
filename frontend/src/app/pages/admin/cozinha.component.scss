@@ -1,0 +1,13 @@
+.kanban { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 1rem; overflow-x: auto; padding-bottom: 1rem; }
+.coluna { display: flex; flex-direction: column; min-width: 220px; }
+.coluna-topo { border: 2px solid; border-radius: var(--radius) var(--radius) 0 0; padding: .85rem 1rem; display: flex; align-items: center; justify-content: space-between;
+  h2 { font-size: 1rem; font-weight: 600; } span { font-weight: 700; font-size: 1.1rem; } }
+.coluna-corpo { flex: 1; background: var(--gray-50); border: 2px solid var(--gray-200); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); padding: .75rem; display: flex; flex-direction: column; gap: .75rem; min-height: 480px; }
+.pedido { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: .9rem; display: flex; flex-direction: column; gap: .5rem; font-size: .875rem;
+  &.novo { border-left: 4px solid var(--blue-600); } }
+.itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .2rem; color: var(--gray-700);
+  em { display: block; font-size: .75rem; color: var(--amber-700); font-style: normal; padding-left: 1.4rem; } }
+.obs { color: var(--amber-700); }
+.total { border-top: 1px solid var(--gray-200); padding-top: .4rem; }
+.acoes { display: flex; gap: .4rem; margin-top: .2rem; }
+.vazio { text-align: center; color: var(--gray-400); font-size: .85rem; padding: 2rem 0; }

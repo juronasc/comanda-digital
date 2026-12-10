@@ -1,0 +1,9 @@
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.5rem; align-items: start; }
+.cab { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem .75rem; h2 { margin: 0; } }
+.tbl td { padding: .5rem .6rem; } .tbl .input, .tbl .select { padding: .45rem .55rem; }
+.resumo { position: sticky; top: 140px; }
+.linha { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; font-size: .9rem; color: var(--gray-600); strong { color: var(--gray-900); } }
+.destaque { border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); margin: .3rem 0; padding: .7rem 0; strong { font-size: 1.25rem; } }
+.fc { display: flex; align-items: center; justify-content: space-between; margin-top: .8rem; ::ng-deep .badge { font-size: 1.3rem; padding: .3rem .9rem; } }
+.legenda { margin-top: .4rem; text-align: right; }
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .resumo { position: static; } }

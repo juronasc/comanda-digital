@@ -1,0 +1,51 @@
+# Todas as credenciais vêm de variáveis de ambiente (RNF12).
+# Os valores depois de ":" são apenas defaults para rodar localmente.
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+
+spring:
+  application:
+    name: comanda-digital
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/comanda_digital?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    # RNF07: quem cria as tabelas é o Flyway, nunca o Hibernate
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        # Carrega coleções em lote (itens dos pedidos, histórico...) em vez de 1 consulta por pedido
+        default_batch_fetch_size: 50
+        jdbc:
+          time_zone: America/Sao_Paulo
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    time-zone: America/Sao_Paulo
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    # RNF12: em produção, defina JWT_SECRET com 32+ caracteres
+    secret: ${JWT_SECRET:troque-este-segredo-local-por-um-bem-grande-e-aleatorio-123456}
+    expiration-ms: ${JWT_EXPIRATION_MS:28800000}   # 8 horas (RNF02)
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  pedido:
+    taxa-entrega: 8.90
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha

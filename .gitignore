@@ -1,0 +1,18 @@
+# Backend
+backend/target/
+*.class
+*.log
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+# IDEs / SO
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+# Segredos (RNF12): nunca commitar
+.env
+*.env
+application-local.yml

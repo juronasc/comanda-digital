@@ -1,0 +1,11 @@
+.fundo { min-height: 100vh; display: grid; place-items: center; padding: 2rem 1rem; background: linear-gradient(135deg, var(--red-600) 0%, var(--red-700) 55%, var(--green-700) 100%); }
+.caixa { width: 100%; max-width: 460px; }
+.card { border: 0; box-shadow: 0 25px 50px -12px rgb(0 0 0 / .35); border-radius: var(--radius-lg); }
+.cabecalho { background: linear-gradient(90deg, var(--red-600), var(--red-700)); color: #fff; text-align: center; padding: 2rem;
+  h1 { font-size: 1.9rem; margin: .75rem 0 .25rem; } p { color: rgb(255 255 255 / .9); } }
+.logo { width: 64px; height: 64px; border-radius: 50%; background: rgb(255 255 255 / .2); display: inline-grid; place-items: center; }
+.corpo { padding: 1.75rem 2rem 2rem; }
+.abas { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-bottom: 1.5rem; background: var(--gray-100); box-shadow: none; }
+.voltar { display: flex; align-items: center; justify-content: center; gap: .3rem; color: #fff; margin-top: 1.25rem; font-size: .9rem; &:hover { color: rgb(255 255 255 / .8); } }
+.dica { margin-top: 1rem; background: rgb(255 255 255 / .12); color: rgb(255 255 255 / .92); border-radius: var(--radius); padding: .9rem 1rem; font-size: .8rem; line-height: 1.6;
+  code { background: rgb(0 0 0 / .2); padding: .1rem .4rem; border-radius: 4px; } }
