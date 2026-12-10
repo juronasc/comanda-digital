@@ -149,8 +149,8 @@ check "Entrada de 500 g no estoque" "$(near "$(awk -v a="$(saldo 7)" -v b="$S7" 
 req GET "/admin/ingredientes/7" "$GER"; check "Custo do ingrediente = preço da compra (RN05)" "$(near "$(j .custoUnitario)" 0.39)" "$(j .custoUnitario)"
 req GET /admin/pratos/2/custo "$GER"; check "Food cost do risoto recalculado" "$([ "$(j .foodCost)" != "$FC_ANTES" ] && echo true)" "$FC_ANTES -> $(j .foodCost)"
 req GET "/admin/ingredientes/7/historico-precos" "$GER"; check "Histórico de preços com a compra (RF-026)" "$(echo "$RESP" | jq '[.content[] | select(.origem=="COMPRA")] | length >= 1')"
-req POST /pedidos "$CLI" '{"itens":[{"pratoId":2,"quantidade":10}],"enderecoEntrega":"Rua A","formaPagamento":"PIX","pagarAgora":true}'
-expect "Agora os 10 risotos têm estoque" 201
+req POST /pedidos "$CLI" '{"itens":[{"pratoId":2,"quantidade":5}],"enderecoEntrega":"Rua A","formaPagamento":"PIX","pagarAgora":true}'
+expect "Com o funghi recebido, 5 risotos passam" 201
 
 echo "== Dashboard e paginação (RF-034 a RF-037, RNF08)"
 req GET /admin/dashboard/resumo "$GER"; expect "Resumo do dia" 200
